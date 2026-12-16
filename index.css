@@ -1,75 +1,101 @@
-body{
+/* 1. Reset e Fonte Global */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* 2. Estrutura da Página (Fundo Aurora) */
+body {
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background: url(img/img.jpg);
-    background-size: cover;
-    background-position: center;
+    padding: 24px 0;
+    background-color: #0d0a1f;
+    background-image:
+        radial-gradient(at 15% 20%, rgba(139, 92, 246, 0.55) 0px, transparent 55%),
+        radial-gradient(at 85% 25%, rgba(236, 72, 153, 0.40) 0px, transparent 50%),
+        radial-gradient(at 50% 85%, rgba(56, 189, 248, 0.45) 0px, transparent 55%);
 }
 
+
 .container {
-    width: 420px;
+    width: min(380px, 100% - 40px);
+    padding: clamp(22px, 5vw, 32px);
     background: rgba(255, 255, 255, 0.08);
     border: 2px solid rgba(255, 255, 255, .2);
     border-radius: 20px;
     color: white;
-    padding: 40px;
     box-shadow: 0 0 20px rgba(0, 0, 0, .3);
     backdrop-filter: blur(15px);
 }
 
-.container h1{
-    font-size: 35px;
+.container h1 {
+    font-size: clamp(24px, 5vw, 30px);
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
 }
 
+/* 4. Campos de Input e Ícones */
 .input-box {
     position: relative;
     width: 100%;
-    height: 50px;
-    margin: 25px 0;
+    height: 44px;
+    margin: 14px 0;
 }
 
-.input-box input{
+.input-box input {
     width: 100%;
     height: 100%;
     background-color: transparent;
     border: 2px solid rgba(255, 255, 255, .2);
     border-radius: 40px;
-    outline: none;
-    font-size: 16px;
+    font-size: 14px;
     color: white;
-    padding: 0 45px 0 20px;
-    box-sizing: border-box;
+    padding: 0 42px 0 18px;
 }
 
 .input-box input::placeholder {
     color: rgba(255, 255, 255, .7);
 }
 
-.input-box i {
-    position: absolute;
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 20px;
-    color: white;
+.input-box input:focus-visible {
+    outline: 2px solid #fff;
+    border-color: transparent;
 }
 
+.input-box i {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: white;
+    pointer-events: none;
+}
+
+/* 5. Opções do Login (Lembrar de mim / Esqueci a senha) */
 .lembrar-esqueci {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 15px 0;
-    font-size: 14px;
-    gap: 40px;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+    font-size: 13px;
 }
 
-.lembrar-esqueci label input{
+.lembrar-esqueci label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.lembrar-esqueci label input {
     accent-color: #fff;
-    margin-right: 5px;
 }
 
 .lembrar-esqueci a {
@@ -81,35 +107,133 @@ body{
     text-decoration: underline;
 }
 
-.login {
+/* 6. Checkbox dos Termos de Uso e Privacidade */
+.termos {
+    font-size: 12.5px;
+    margin: 12px 0;
+    line-height: 1.4;
+}
+
+.termos label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.termos input[type="checkbox"] {
+    accent-color: #fff;
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.termos a,
+.legal-links a {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* 7. Mensagens de Feedback (Erro e Sucesso) */
+.feedback {
+    font-size: 13.5px;
+    text-align: center;
+    min-height: 18px;
+    margin-top: 8px;
+    font-weight: 500;
+}
+
+.feedback.erro {
+    color: #fca5a5;
+}
+
+.feedback.sucesso {
+    color: #86efac;
+}
+
+/* 8. Botão Principal (Login e Cadastro) */
+.btn-submit,
+.login,
+.Cadastre-se {
     width: 100%;
-    height: 50px;
+    height: 44px;
     background-color: #fff;
-    border: none;
+    border: 2px solid transparent;
     border-radius: 40px;
     cursor: pointer;
-    font-size: 16px;
+    font-size: 15px;
     color: #333;
     font-weight: 600;
     box-shadow: 0 0 10px rgba(0, 0, 0, .1);
-    margin-top: 20px;
-}
-
-.login:hover {
-    background-color: transparent;
-    border: 2px solid rgba(255, 255, 255, .5);
-    color: #fff;
+    margin-top: 14px;
     transition: 0.4s;
 }
 
-.register-link {
-    font-size: 15px;
-    text-align: center;
-    margin-top: 20px;
+.btn-submit:hover,
+.login:hover,
+.Cadastre-se:hover {
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, .5);
+    color: #fff;
 }
 
-.register-link p {
-    margin: 0;
+/* 9. Divisor e Botões Sociais (Google e Apple) */
+.divisor {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 18px 0 14px;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.divisor::before,
+.divisor::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.divisor span {
+    padding: 0 10px;
+}
+
+.social-login {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-social {
+    flex: 1;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 40px;
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-social i {
+    font-size: 18px;
+}
+
+.btn-social:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: #fff;
+}
+
+/* 10. Links Inferiores e Acessibilidade */
+.register-link {
+    font-size: 14px;
+    text-align: center;
+    margin-top: 16px;
 }
 
 .register-link a {
@@ -122,28 +246,24 @@ body{
     text-decoration: underline;
 }
 
-.Cadastre-se {
-     width: 100%;
-    height: 50px;
-    background-color: #fff;
-    border: none;
-    border-radius: 40px;
-    cursor: pointer;
-    font-size: 16px;
-    color: #333;
-    font-weight: 600;
-    box-shadow: 0 0 10px rgba(0, 0, 0, .1);
-    margin-top: 20px;
+.legal-links {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.75);
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
 }
-.Cadastre-se:hover {
-    background-color: transparent;
-    border: 2px solid rgba(255, 255, 255, .5);
-    color: #fff;
-    transition: 0.4s;
+
+@media (max-width: 360px) {
+    .social-login {
+        flex-direction: column;
+    }
 }

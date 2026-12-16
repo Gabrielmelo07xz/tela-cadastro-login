@@ -3,40 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tela Cadastro/Login</title>
+    <title>Cadastro</title>
     <link rel="stylesheet" href="index.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'rel='stylesheet'>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://googleapis.com" rel="stylesheet">
     <script src="index.js" defer></script>
 </head>
 <body>
-        <!-- ===================================================
-         Cadastro
-    =================================================== -->
-
     <main class="container">
-        <form id="form-cadastro">
+        <form id="form-cadastro" method="post">
             <h1>Cadastro</h1>
+
             <div class="input-box">
-                <input placeholder="Nome" type="text">
+                <label for="nome" class="sr-only">Nome</label>
+                <input id="nome" name="nome" placeholder="Nome" type="text" autocomplete="name" required>
                 <i class="bx bxs-user" aria-hidden="true"></i>
             </div>
 
             <div class="input-box">
-                <input placeholder="E-mail" type="email">
-               <i class="bx bx-envelope" aria-hidden="true"></i>
+                <label for="email" class="sr-only">E-mail</label>
+                <input id="email" name="email" placeholder="E-mail" type="email" autocomplete="email" required>
+                <i class="bx bx-envelope" aria-hidden="true"></i>
             </div>
 
             <div class="input-box">
-                <input placeholder="Senha" type="password">
-                <i class="bx  bxs-lock-alt" aria-hidden="true"></i>
+                <label for="senha" class="sr-only">Senha</label>
+                <input id="senha" name="password" placeholder="Senha (mín. 6 caracteres)" type="password" minlength="6" autocomplete="new-password" required>
+                <i class="bx bxs-lock-alt" aria-hidden="true"></i>
             </div>
 
-            <button type="submit" class="Cadastre-se">Cadastre-se</button>
+            <div class="input-box">
+                <label for="confirmar-senha" class="sr-only">Confirmar senha</label>
+                <input id="confirmar-senha" name="confirm_password" placeholder="Confirmar senha" type="password" minlength="6" autocomplete="new-password" required>
+                <i class="bx bxs-lock" aria-hidden="true"></i>
+            </div>
+
+            <div class="termos">
+                <label for="aceite-termos">
+                    <input id="aceite-termos" name="termos" type="checkbox" required>
+                    <span>Li e concordo com os <a href="termos.html" target="_blank">Termos de Uso</a> e a <a href="privacidade.html" target="_blank">Política de Privacidade</a>.</span>
+                </label>
+            </div>
+
+            <p id="feedback" class="feedback" aria-live="polite"></p>
+
+            <button type="submit" class="btn-submit">Cadastre-se</button>
+
+            <div class="divisor"><span>ou continue com</span></div>
+
+            <div class="social-login">
+                <button type="button" class="btn-social" data-provider="Google">
+                    <i class="bx bxl-google" aria-hidden="true"></i> Google
+                </button>
+                <button type="button" class="btn-social" data-provider="Apple">
+                    <i class="bx bxl-apple" aria-hidden="true"></i> Apple
+                </button>
+            </div>
 
             <div class="register-link">
-                <p>Já tem conta? <a href="login.html">Entrar</a></p>
+                <p>Já tem uma conta? <a href="login.html">Entrar</a></p>
             </div>
-
         </form>
     </main>
 </body>

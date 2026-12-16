@@ -20,7 +20,7 @@ body {
         radial-gradient(at 50% 85%, rgba(56, 189, 248, 0.45) 0px, transparent 55%);
 }
 
-
+/* 3. Card Principal (Glassmorphism + Responsivo) */
 .container {
     width: min(380px, 100% - 40px);
     padding: clamp(22px, 5vw, 32px);
@@ -36,6 +36,14 @@ body {
     font-size: clamp(24px, 5vw, 30px);
     text-align: center;
     margin-bottom: 20px;
+}
+
+.subtitulo {
+    font-size: 13.5px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+    margin: -10px 0 18px;
+    line-height: 1.4;
 }
 
 /* 4. Campos de Input e Ícones */
@@ -66,6 +74,15 @@ body {
     border-color: transparent;
 }
 
+/* Evita o fundo branco no autopreenchimento do navegador */
+.input-box input:-webkit-autofill,
+.input-box input:-webkit-autofill:hover,
+.input-box input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #fff;
+    -webkit-box-shadow: 0 0 0px 1000px rgba(255, 255, 255, 0.05) inset;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
 .input-box i {
     position: absolute;
     right: 16px;
@@ -76,7 +93,7 @@ body {
     pointer-events: none;
 }
 
-/* 5. Opções do Login (Lembrar de mim / Esqueci a senha) */
+/* 5. Opções do Login */
 .lembrar-esqueci {
     display: flex;
     justify-content: space-between;
@@ -107,7 +124,7 @@ body {
     text-decoration: underline;
 }
 
-/* 6. Checkbox dos Termos de Uso e Privacidade */
+/* 6. Checkbox dos Termos de Uso */
 .termos {
     font-size: 12.5px;
     margin: 12px 0;
@@ -134,7 +151,7 @@ body {
     text-decoration: underline;
 }
 
-/* 7. Mensagens de Feedback (Erro e Sucesso) */
+/* 7. Mensagens de Feedback */
 .feedback {
     font-size: 13.5px;
     text-align: center;
@@ -151,7 +168,7 @@ body {
     color: #86efac;
 }
 
-/* 8. Botão Principal (Login e Cadastro) */
+/* 8. Botão Principal */
 .btn-submit,
 .login,
 .Cadastre-se {
@@ -177,7 +194,7 @@ body {
     color: #fff;
 }
 
-/* 9. Divisor e Botões Sociais (Google e Apple) */
+/* 9. Divisor e Botões Sociais */
 .divisor {
     display: flex;
     align-items: center;
@@ -229,7 +246,20 @@ body {
     border-color: #fff;
 }
 
-/* 10. Links Inferiores e Acessibilidade */
+/* 10. Páginas de Texto Legal e Links Inferiores */
+.container-texto {
+    width: min(480px, 100% - 40px);
+}
+
+.texto-legal {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.9);
+}
+
 .register-link {
     font-size: 14px;
     text-align: center;

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Senha</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://googleapis.com" rel="stylesheet">
+    <script src="index.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <form id="form-recuperar" method="post">
+            <h1>Recuperar Senha</h1>
+            <p class="subtitulo">Digite seu e-mail cadastrado para receber as instruções de redefinição.</p>
+
+            <div class="input-box">
+                <label for="rec-email" class="sr-only">E-mail</label>
+                <input id="rec-email" name="email" placeholder="Seu e-mail" type="email" autocomplete="email" required>
+                <i class="bx bx-envelope" aria-hidden="true"></i>
+            </div>
+
+            <p id="feedback" class="feedback" aria-live="polite"></p>
+
+            <button type="submit" class="btn-submit">Enviar link</button>
+
+            <div class="register-link">
+                <p>Lembrou a senha? <a href="login.html">Voltar ao Login</a></p>
+            </div>
+        </form>
+    </main>
+</body>
+</html>
